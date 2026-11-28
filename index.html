@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toni LaBarbara | machine learning engineer</title>
+  <style>
+    :root {
+      --cream: #e9e6df;
+      --cream-light: #f5f3ee;
+      --green: #0b322b;
+      --terracotta: #be6d54;
+      --brown: #3f241c;
+      --text-muted: #d4d4d4;
+      --text-on-cream: #0b322b;
+      --font: georgia, palatino, "book antiqua", "palatino linotype", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--cream);
+      color: var(--text-on-cream);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* —— Header —— */
+    .site-header {
+      background: var(--cream);
+      border-top: 3px solid #6b2a4a;
+    }
+
+    .site-header-inner {
+      padding: 0.85rem 2rem 0.55rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0 0.5rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.01em;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .socials a {
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      color: #111;
+      transition: opacity 0.2s ease;
+    }
+
+    .socials a:hover {
+      opacity: 0.65;
+    }
+
+    .socials svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+
+    /* —— Hero —— */
+    .hero {
+      background: var(--green);
+      padding: 3.5rem 1.5rem 2.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(240px, 0.95fr) minmax(280px, 1.05fr);
+      gap: 2.5rem 3rem;
+      align-items: start;
+    }
+
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 458 / 553;
+      object-fit: cover;
+      outline: 1px solid rgba(245, 243, 238, 0.35);
+      animation: fade-up 0.9s ease both;
+    }
+
+    .hero-copy {
+      padding-top: 0.25rem;
+      animation: fade-up 0.9s ease 0.12s both;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.05;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-copy .role {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--cream-light);
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-copy em {
+      font-style: italic;
+    }
+
+    /* —— Photo strip —— */
+    .photo-strip {
+      background: var(--cream);
+      padding: 1.75rem 1.5rem 2rem;
+    }
+
+    .photo-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      aspect-ratio: 327 / 459;
+      object-fit: cover;
+      animation: fade-up 0.8s ease both;
+    }
+
+    .photo-strip img:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .photo-strip img:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    /* —— Research areas —— */
+    .research-areas {
+      background: var(--cream-light);
+      padding: 3rem 1.5rem 2.5rem;
+    }
+
+    .research-areas-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(200px, 0.7fr) minmax(280px, 1fr);
+      gap: 2rem 3rem;
+      align-items: start;
+    }
+
+    .research-areas img {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 248 / 329;
+      object-fit: cover;
+    }
+
+    .research-areas > h2 {
+      max-width: 1100px;
+      margin: 0 auto 1.75rem;
+      font-size: clamp(2.4rem, 5vw, 3.55rem);
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.05;
+    }
+
+    .research-areas h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .research-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--green);
+      max-width: 24rem;
+    }
+
+    .research-list li {
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .research-list .num {
+      position: absolute;
+      left: 0;
+    }
+
+    .accent {
+      color: var(--terracotta);
+    }
+
+    /* —— Research band —— */
+    .research-band {
+      background: var(--cream-light);
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    .research-band-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(200px, 0.85fr) minmax(280px, 1.15fr);
+      gap: 1.5rem 2rem;
+      align-items: start;
+    }
+
+    .research-band h2 {
+      font-size: clamp(2.4rem, 5vw, 3.55rem);
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.1;
+      padding-top: 0.5rem;
+    }
+
+    .research-band img {
+      width: 100%;
+      aspect-ratio: 435 / 329;
+      object-fit: cover;
+    }
+
+    /* —— Brown divider —— */
+    .brown-band {
+      height: 7.5rem;
+      background: var(--brown);
+    }
+
+    /* —— Nonprofit —— */
+    .nonprofit {
+      background: var(--cream);
+      padding: 0 0 2.5rem;
+    }
+
+    .sketches {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .nonprofit-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 0;
+    }
+
+    .nonprofit h2 {
+      font-size: clamp(2.4rem, 5vw, 3.55rem);
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.05;
+      margin-bottom: 1.75rem;
+    }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: minmax(240px, 1.1fr) minmax(240px, 0.95fr);
+      gap: 2rem 2.5rem;
+      align-items: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .work-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .work-copy p {
+      font-size: 0.95rem;
+      color: var(--green);
+      max-width: 24rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1.4rem;
+      background: #414141;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: var(--font);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #2c2c2c;
+      transform: translateY(-1px);
+    }
+
+    .work-media img {
+      width: 100%;
+      max-width: 420px;
+      margin-left: auto;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    /* —— Posts / contact —— */
+    .posts-bar {
+      background: var(--cream);
+      padding: 1.25rem 1.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .posts-bar a.read-all {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .posts-bar a.read-all:hover {
+      border-bottom-color: var(--green);
+    }
+
+    .posts-bar .email {
+      display: block;
+      margin-top: 0.85rem;
+      font-size: 0.875rem;
+      color: var(--green);
+    }
+
+    .posts-bar .email:hover {
+      color: var(--terracotta);
+    }
+
+    /* —— Footer —— */
+    .site-footer {
+      background: var(--green);
+      color: var(--cream-light);
+      padding: 1.35rem 1.5rem;
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    .site-footer a {
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      border-bottom-color: var(--cream-light);
+    }
+
+    /* —— Chat widget —— */
+    .chat-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 10px;
+      background: var(--terracotta);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      z-index: 50;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .chat-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: #a85c46;
+    }
+
+    .chat-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .site-header-inner {
+        padding: 0.85rem 1.25rem 0.55rem;
+      }
+
+      .hero-inner,
+      .research-areas-inner,
+      .research-band-inner,
+      .work-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.25rem;
+      }
+
+      .hero-photo {
+        max-width: 360px;
+      }
+
+      .photo-strip-inner {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+      }
+
+      .work-media img {
+        margin-left: 0;
+      }
+
+      .research-band h2,
+      .nonprofit h2 {
+        margin-bottom: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-block">
+        <a class="brand" href="#">Toni LaBarbara</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/toni.lababs/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.75 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
+          </a>
+          <a href="http://www.linkedin.com/in/toni-labarbara" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V23h-4v-6.6c0-1.57-.03-3.59-2.19-3.59-2.19 0-2.53 1.71-2.53 3.48V23h-4V8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <img
+          class="hero-photo"
+          src="images/me.png"
+          alt="Toni LaBarbara in front of Dutch windmills"
+        />
+        <div class="hero-copy">
+          <h1>Toni LaBarbara</h1>
+          <p class="role">Machine Learning & Economics Researcher</p>
+          <p>
+            I come from a low-income, immigrant community in Gravesend, Brooklyn that will be underwater by the end of this century. After Superstorm Sandy in 2012, I witnessed how underserved communities like Gravesend are disproportionately vulnerable to climate disaster. 
+          </p>
+          <p>
+            As it turns out, climate change is expensive. I've dedicated my education across engineering and macroeconomics to researching the political, technological, and economic dimensions of scaling resilient infrastructure for climate-vulnerable communities and of progressing global efforts to mitigate climate change through decarbonization.
+            This work has carried me across 8 countries and 4 continents, podcasting on sustainable agriculture with Mayan farmers in Mexico, building wind turbines in Peru, installing water wells in Ghana, teaching impact entrepreneurship in Kenya, and publishing research papers on macroeconomic shocks and global monetary policy on Wall Street. 
+            
+          </p>
+          <p>
+            The most rewarding experience of my career was being hired as an adjunct professor at Villanova University, teaching students to use data analytics and machine learning to research the ethical challenges affecting our world: climate change, incarcernation, homelessness, etc. My dream is to be a professor in data engineering and climate operations research after completing graduate school at Stanford University. 
+             
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="photo-strip" aria-label="Photo gallery">
+      <div class="photo-strip-inner">
+        <img
+          src="images/bosco.png"
+          alt="Bosco Verticale vertical forest building among trees"
+        />
+        <img
+          src="images/balloons.png"
+          alt="Hot air balloons over a landscape with yellow flowers"
+        />
+        <img
+          src="images/nyc.png"
+          alt="Coneflowers with the New York City skyline"
+        />
+      </div>
+    </section>
+
+    <section class="research-areas">
+      <div class="research-areas-inner">
+        <img
+          src="images/mates.png"
+          alt="Cyclists at night wearing safety vests"
+        />
+        <div>
+          <h3>Research areas:</h3>
+          <ol class="research-list">
+            <li>
+              <span class="num">1.</span>
+              <span class="accent">Game-theory and optimization for market/policy simulation </span> 
+            </li>
+            <li>
+              <span class="num">2.</span>
+              <span class="accent">Carbon compliance markets and carbon accounting </span> 
+            </li>
+            <li>
+                <span class="num">3.</span>
+                <span class="accent">Economics of scaling sustainable energy: solar, wind, battery storage, small modular reactors, nuclear fusion </span> 
+              </li>
+            <li>
+                <span class="num">4.</span>
+                <span class="accent">Agentic AI systems and Retrieval Augmented Generation (RAG) </span> 
+              </li>
+            <li>
+              <span class="num">5.</span>
+              <span class="accent">Alignment of Large Language Models with human-earth systems</span> 
+            </li>
+        
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="brown-band" aria-hidden="true"></div>
+
+    <section class="nonprofit">
+      <img
+        class="sketches"
+        src="images/picasso.png"
+        alt="Collage of sketches and drawings"
+      />
+        <div class="brown-band" aria-hidden="true"></div>
+      <div class="nonprofit-inner">
+        <h2>Recent Work</h2>
+
+        <article class="work-row">
+          <div class="work-copy">
+            <p>
+              - I've been developing a small nonprofit to deliver free journals and coloring books to unhoused youth in NYC. For the 84,000 youth in NYC shelters, suicide is the leading cause of death. Inspired by my own journey after losing my parents as a teenager, the Social Mobility Journal provides a safe space for youth to process the traumas of poverty and homelessness.
+            </p>
+            <a class="btn" href="https://www.socialmobilityjournal.org/" target="_blank" rel="noopener noreferrer">SMJ Website</a>
+          </div>
+          <div class="work-media">
+            <img
+              src="images/socialmobilityjournal.png"
+              alt="The Social Mobility Journal — journals and coloring books for homeless youth"
+            />
+          </div>
+        </article>
+
+        <article class="work-row">
+          <div class="work-copy">
+            <p>
+              - I was recently featured in a short documentary on the impact of AI on GenZ in which I discussed the energy and water footprint of data centers and the potential to align large language models with climate goals. Check out my poem associated with the doc below.
+            </p>
+            <a class="btn" href="https://www.defineouraifutures.com/stories/3fe7wfk8pp8tvtocrofvolyhqo86ib-m43mk-x6rhk-nf4xe-be8g3" target="_blank" rel="noopener noreferrer">"Will A.I. be a Climate Activist?"</a>
+          </div>
+          <div class="work-media">
+            <img
+              src="images/willaibeaclimateactivist.png"
+              alt="Will A.I. be a Climate Activist? by Anthony (Toni) C. LaBarbara"
+            />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="research-areas">
+        <h2>Sustainable Development</h2>
+        <div class="research-areas-inner">
+          <img
+            src="images/kenya.png"
+            alt="water tower with solar panels"
+          />
+          <div>
+            <h3>Kenya: Uzima Water Filters, Nina School, Siaya Mungano Network</h3>
+            <p>
+                My week in Kenya was filled with big smiles, giraffe sitings, solar-powered water towers, and a team of engineers dedicated to Kenya's unemployment crisis. While interning as a humanitarian engineering intern with Uzima Water Filters, an international NGO combatting water-born diseases in East Africa, my colleagues and I were invited to give a series of lectures at the Siaya Insitute of Technology to a group of the school's top 40 STEM students. As I gave my lecture on the business model canvas, the lights went out. In blackout, my students got creative. One group designed a company to scale off-grid solar. Others designed a tree nursery to employ local women. Beyond teaching, our team worked with the Nina School of the Deaf to build solar-powered pipework for the first time across the school's campus and distribute water filters to local community members. I also geeked out about being in the birthplace of Wangari Maathai (my hero)!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="research-areas">
+        <div class="research-areas-inner">
+          
+          <div>
+            <h3>Ghana: Lifetime Wells International</h3>
+            <p>
+               Lifetime Wells International is an international NGO at the forefront of clean water access in rural Ghana and Tanzania. While interning in the Oti region of Ghana, I met up with a team of 15 hand pump mechanics to discuss surveying wells for maintenance. These mechanics dedicate their days to serving their community, and proved to me that sustainable development requires the resourcefulness of communities experiencing development firsthand. After installing 3 pumps and drilling one well, I left grateful that I could return to crunching numbers and coding!           </p>
+          </div>
+          <img
+            src="images/ghana.jpg"
+            alt="water well installation"
+          />
+        </div>
+      </section>
+
+      <section class="research-areas">
+        <div class="research-areas-inner">
+          <img
+            src="images/peru.jpg"
+            alt="wind turbine and team"
+          />
+          <div>
+            <h3>Peru:WindAid Institute</h3>
+            <p>
+                Ever meet an alpaca named Carlitos? He wasn't the only kind encounter during my month in Peru. In between welding steel turbines with the WindAid Institute on the roof of Universidad Nacional de Trujillo, negotiating the price of solar panels on the black market, and installing a 200W in the rural Andes, I met some of most innovate engineers dedicating their careers to international development. WindAid's mission to deliver clean energy to rural communities in Peru showed me the fragility of sovreignty as tied to energy independence.  
+            </p>
+          </div>
+        </div>
+      </section>
+
+  </main>
+
+  <footer class="site-footer">
+    © 2026 by Toni LaBarbara
+  </footer>
+
+</body>
+</html>
